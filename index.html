@@ -387,6 +387,13 @@
   .compact-arrow svg { width: 13px; height: 13px; stroke: var(--ink); transition: stroke 0.2s; }
   .compact:hover .compact-arrow { transform: translate(2px, -2px); background: var(--accent); border-color: var(--accent); }
   .compact:hover .compact-arrow svg { stroke: #fff; }
+  /* Earlier-work cards with a picture */
+  .compact.has-shot { padding: 12px; display: flex; flex-direction: column; }
+  .compact .shot { height: 180px; border-radius: 12px; border: 1px solid var(--line); overflow: hidden; background: var(--field); }
+  .compact .shot img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; transition: transform 0.4s ease; }
+  .compact:hover .shot img { transform: scale(1.03); }
+  .compact .body { padding: 18px 12px 12px; }
+  @media (prefers-reduced-motion: reduce) { .compact .shot img { transition: none; } }
   @media (max-width: 820px) { .compact-grid { grid-template-columns: 1fr; } }
   @media (prefers-reduced-motion: reduce) { .compact, .compact-arrow { transition: none; } .compact:hover { transform: none; } }
 
@@ -489,8 +496,8 @@
     <section class="hero" id="about">
       <img class="portrait" src="images/esther-portrait.png" alt="Esther Nam" />
       <div>
-        <h1>I’m Esther, a product designer who builds AI tools that experts can review, correct, and trust.</h1>
-        <p class="hero-sub">I’m a Boston-based designer with nine years of experience building tools for instructors and students. Most recently, I led redesigns of Pearson’s AI grading and assignment tools, where instructors review the AI’s work before students see it.</p>
+        <h1>I’m Esther, a product designer for tools people have to trust, from AI grading to family caregiving.</h1>
+        <p class="hero-sub">I’m a Boston-based designer with nine years of experience building tools for instructors and students. Most recently, I designed CareTogether, an app concept for family caregivers, as a healthcare UX capstone. Before that, I led redesigns of Pearson’s AI grading and assignment tools, where instructors review the AI’s work before students see it.</p>
       </div>
     </section>
 
@@ -499,6 +506,7 @@
       <span class="gloss-label">Highlights</span>
       <ul class="ticks">
         <li><span class="tk"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.5 3.5L13 4"/></svg></span>Led a UX audit that set the direction for two AI product redesigns at Pearson.</li>
+        <li><span class="tk"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.5 3.5L13 4"/></svg></span>Researched, designed, and piloted a healthcare app concept for family caregivers.</li>
         <li><span class="tk"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.5 3.5L13 4"/></svg></span>Researched, designed, and built an AI app end to end by directing Claude Code.</li>
         <li><span class="tk"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.5 3.5L13 4"/></svg></span>Redesigned Pearson Collections; the launch was followed by 85% year-over-year subscription growth.</li>
       </ul>
@@ -581,18 +589,24 @@
 
       <div class="compact-grid">
         <!-- Job Match -->
-        <a href="job-match.html" class="compact">
+        <a href="job-match.html" class="compact has-shot">
+          <div class="shot"><img src="images/card-jobmatch.png" alt="The Job Match home page on a laptop." loading="lazy" style="object-position: center 30%;" /></div>
+          <div class="body">
           <div class="eyebrow">Pearson+ · 2022–23</div>
           <h3>Job Match</h3>
           <p>A career-exploration tool built into Pearson+. Three new surfaces supported its move from a 10% pilot to a public MVP open to anyone, including users with no prior Pearson relationship.</p>
+          </div>
           <span class="compact-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke-width="2"><path d="M3 13L13 3M13 3H5M13 3V11" stroke-linecap="round"/></svg></span>
         </a>
 
         <!-- Collections -->
-        <a href="collections.html" class="compact">
+        <a href="collections.html" class="compact has-shot">
+          <div class="shot"><img src="images/card-collections-wide.png" alt="The redesigned My Collections page, with a Build new card." loading="lazy" style="object-position: left top;" /></div>
+          <div class="body">
           <div class="eyebrow">Pearson · 2020–21</div>
           <h3>Collections</h3>
           <p>I led the redesign of how instructors build custom books, including a self-service way to convert print books to digital. Subscriptions grew 85% year over year after launch.</p>
+          </div>
           <span class="compact-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke-width="2"><path d="M3 13L13 3M13 3H5M13 3V11" stroke-linecap="round"/></svg></span>
         </a>
       </div>
@@ -609,7 +623,7 @@
     <div class="ft-top">
       <div>
         <div class="ft-brand"><span class="mk">E</span>Esther Nam</div>
-        <p class="ft-tag">Designer working on research-led AI products.</p>
+        <p class="ft-tag">Designer working on AI and healthcare products.</p>
       </div>
       <div class="ft-cta">
         <span>Thanks for checking out my portfolio!<br />I’d love to hear from you: <span class="email-out"></span></span>
