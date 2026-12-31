@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-MR0TVY28CQ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-MR0TVY28CQ');
+</script>
+<meta charset="utf-8" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="favicon.svg" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CareTogether · Esther Nam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 96px; scrollbar-gutter: stable; }
+  body {
+    font-family: "Figtree", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-size: 16px; line-height: 1.6;
+    background: var(--bg); color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.25s ease, color 0.25s ease;
+    max-width: 100%;
+  }
+  img { max-width: 100%; }
+
+  /* ─────────── Palette systems (identical to UX Audit Case Study) ─────────── */
+  body[data-theme="blue"] {
+    --bg: #FBFBFC;
+    --ink: #1A1A1E;
+    --muted: #6A6A72;
+    --line: #E6E6EA;
+    --line-soft: #F0F0F2;
+    --accent: #E92E66;
+    --accent-deep: #B11248;
+    --accent-soft: #FCE7EE;
+    --card-bg: #FFFFFF;
+    --card-bg-soft: #F6F6F8;
+    --card-ink: #1A1A1E;
+    --card-line: #E6E6EA;
+    --pill-bg: #FFFFFF;
+    --hero-tint: #F7F4F6;
+    --highlight: #FBF1DA;
+    --shadow: 0 1px 0 rgba(0,0,0,0.04), 0 12px 30px rgba(20, 20, 30, 0.07);
+  }
+  body[data-theme="graphite"] {
+    --bg: #0B0B0F;
+    --ink: #E8E8EE;
+    --muted: #8D8D95;
+    --line: #2A2A33;
+    --line-soft: #1E1E26;
+    --accent: #FF6492;
+    --accent-deep: #FF8DAE;
+    --accent-soft: rgba(255,100,146,0.16);
+    --card-bg: #F8F8FA;
+    --card-bg-soft: #1E1E26;
+    --card-ink: #0E0E10;
+    --card-line: #E0E0E5;
+    --pill-bg: #1E1E26;
+    --hero-tint: #1A1A22;
+    --shadow: 0 1px 0 rgba(255,255,255,0.04), 0 12px 30px rgba(0, 0, 0, 0.4);
+  }
+
+  /* ─────────── Site nav ─────────── */
+  .site-nav {
+    max-width: 1080px; margin: 0 auto;
+    padding: 32px 32px 0;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .wordmark {
+    font-family: "Figtree", sans-serif;
+    font-size: 22px; color: var(--ink); text-decoration: none;
+    letter-spacing: -0.01em;
+  }
+  .wordmark .dot { color: var(--accent); }
+  .site-nav nav { display: flex; gap: 28px; align-items: center; }
+  .site-nav nav a {
+    font-size: 13px; color: var(--muted); text-decoration: none;
+    transition: color 0.2s; font-family: "Figtree", sans-serif;
+  }
+  .site-nav nav a:hover { color: var(--ink); }
+  .site-nav nav a.current { color: var(--ink); font-weight: 500; }
+
+  .theme-toggle {
+    display: inline-grid; place-items: center;
+    width: 32px; height: 32px; border-radius: 999px;
+    margin-left: 8px;
+    background: transparent; border: 1px solid var(--line);
+    color: var(--ink); cursor: pointer;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .theme-toggle:hover { border-color: var(--ink); transform: scale(1.04); }
+  .theme-toggle svg { width: 14px; height: 14px; }
+  .theme-toggle .icon-sun, .theme-toggle .icon-moon { display: none; }
+  body[data-theme="blue"] .theme-toggle .icon-moon { display: block; }
+  body[data-theme="graphite"] .theme-toggle .icon-sun { display: block; }
+
+  /* ─────────── Persistent top nav (identical across all pages) ─────────── */
+  .topbar { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: saturate(140%) blur(10px); border-bottom: 1px solid var(--line); }
+  .topbar .inner { max-width: 1080px; margin: 0 auto; padding: 0 32px; height: 64px; display: flex; align-items: center; gap: 20px; }
+  .brand { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; text-decoration: none; color: var(--ink); display: flex; align-items: center; gap: 7px; }
+  .brand .mk { width: 26px; height: 26px; border-radius: 8px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 14px; font-weight: 800; }
+  .topbar nav { display: flex; align-items: center; gap: 24px; margin-left: 14px; }
+  .topbar nav a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; line-height: 1; transition: color 0.18s; }
+  .topbar nav a:hover, .topbar nav a.active { color: var(--ink); }
+  .nav-work { position: relative; }
+  .nav-work > a { display: inline-flex; align-items: center; gap: 4px; }
+  .nav-work .caret { width: 9px; height: 9px; opacity: 0.65; transition: transform 0.18s; }
+  .nav-work:hover .caret { transform: rotate(180deg); }
+  .nav-work::after { content: ""; position: absolute; top: 100%; left: -14px; right: -14px; height: 14px; }
+  .work-menu { position: absolute; top: calc(100% + 12px); left: 50%; transform: translateX(-50%) translateY(-4px); min-width: 240px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 18px 44px -18px rgba(0,0,0,0.30); padding: 7px; opacity: 0; visibility: hidden; transition: opacity 0.16s ease, transform 0.16s ease; z-index: 80; }
+  .nav-work:hover .work-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+  .topbar .work-menu a { display: block; padding: 9px 12px; border-radius: 8px; color: var(--ink); font-size: 13.5px; font-weight: 600; white-space: nowrap; }
+  .topbar .work-menu a small { display: block; color: var(--muted); font-size: 11.5px; font-weight: 400; margin-top: 1px; }
+  .topbar .work-menu a:hover { background: var(--field); color: var(--ink); }
+  .topbar .spacer { flex: 1; }
+  .topbar .btn-primary { background: var(--accent); color: #fff; border: 0; padding: 9px 18px; border-radius: 999px; font: inherit; font-weight: 600; font-size: 14px; line-height: 1.5; cursor: pointer; text-decoration: none; white-space: nowrap; transition: filter 0.18s, transform 0.15s; }
+  .topbar .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .topbar .theme-toggle { margin-left: 0; }
+
+  .back-link {
+    max-width: 1080px; margin: 0 auto;
+    padding: 32px 32px 0;
+    display: block; font-size: 12px; font-weight: 600; color: var(--muted);
+    text-decoration: none; font-family: "Figtree", sans-serif;
+    letter-spacing: 0.1em; text-transform: uppercase;
+  }
+  .back-link:hover { color: var(--accent); }
+
+  /* ─────────── Case study layout ─────────── */
+  .case-study {
+    max-width: 720px; margin: 0 auto;
+    padding: 0 32px 120px;
+  }
+  .meta-strip {
+    margin-top: 56px;
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    font-family: "Figtree", sans-serif;
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .meta-strip .tag { color: var(--accent); font-weight: 500; }
+  .meta-strip .sep { opacity: 0.4; }
+
+  .case-title {
+    font-family: "Figtree", sans-serif;
+    font-weight: 400;
+    font-size: clamp(40px, 5.5vw, 64px);
+    line-height: 1.06;
+    letter-spacing: -0.015em;
+    margin-top: 24px;
+    max-width: 22ch;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .case-title em { font-style: normal; color: inherit; }
+
+  .case-deck {
+    margin-top: 28px;
+    max-width: none;
+    font-size: 16px; line-height: 1.55; color: var(--muted);
+  }
+
+  /* Hero meta grid */
+  .hero-meta {
+    margin-top: 56px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    display: grid; grid-template-columns: repeat(4, 1fr);
+  }
+  .meta-cell {
+    padding: 22px 24px;
+    display: flex; flex-direction: column; gap: 8px;
+    border-right: 1px solid var(--line);
+  }
+  .meta-cell:first-child { padding-left: 0; }
+  .meta-cell:last-child { border-right: 0; padding-right: 0; }
+  .meta-cell .k {
+    font-family: "Figtree", sans-serif;
+    font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .meta-cell .v {
+    font-size: 15px; color: var(--ink); font-weight: 500;
+    line-height: 1.35;
+  }
+
+  /* Jump nav */
+  .jump {
+    margin-top: 40px;
+    display: flex; flex-wrap: wrap; gap: 8px 4px;
+    align-items: center;
+  }
+  .jump-label {
+    font-family: "Figtree", sans-serif;
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted); margin-right: 12px;
+  }
+  .jump a {
+    font-size: 13px; color: var(--ink); text-decoration: none;
+    padding: 6px 12px; border-radius: 999px;
+    border: 1px solid var(--line);
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+    background: var(--pill-bg);
+  }
+  .jump a:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ─────────── Sections ─────────── */
+  section { margin-top: 96px; scroll-margin-top: 100px; }
+  .section-head {
+    display: flex; align-items: baseline; gap: 16px;
+    margin-bottom: 32px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .section-eyebrow {
+    font-family: "Figtree", sans-serif;
+    font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--ink); font-weight: 500; flex-shrink: 0;
+  }
+  .section-eyebrow .num { color: var(--accent); margin-right: 14px; }
+  h2.section-title {
+    font-family: "Figtree", sans-serif;
+    font-weight: 400;
+    font-size: clamp(28px, 3.4vw, 40px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    max-width: 22ch;
+    text-wrap: balance;
+  }
+  h2.section-title em { font-style: normal; color: inherit; }
+
+  .prose { max-width: none; font-size: 15px; line-height: 1.65; color: var(--ink); }
+  .prose p + p { margin-top: 18px; }
+  .prose strong { font-weight: 600; }
+
+  ul.clean { list-style: none; padding: 0; margin: 12px 0; max-width: none; }
+  ul.clean li {
+    padding: 14px 0 14px 28px; border-top: 1px solid var(--line);
+    position: relative; font-size: 14.5px; line-height: 1.55;
+  }
+  ul.clean li:last-child { border-bottom: 1px solid var(--line); }
+  ul.clean li::before {
+    content: "•"; position: absolute; left: 8px; top: 14px;
+    color: var(--accent); font-size: 15px; line-height: 1.55;
+  }
+  ul.clean li strong { font-weight: 600; }
+  /* Indented bullet list inside prose */
+  .prose ul.bullets {
+    list-style: disc; margin: 14px 0 0; padding-left: 24px; max-width: none;
+  }
+  .prose ul.bullets li {
+    font-size: 14.5px; line-height: 1.6; color: var(--ink);
+    margin-bottom: 8px; padding-left: 4px;
+  }
+  .prose ul.bullets li::marker { color: var(--accent); }
+  /* Goals list sits right under the section divider, drop its first top border to avoid a doubled line */
+  #goals ul.clean li:first-child { border-top: 0; padding-top: 4px; }
+  #goals ul.clean li:first-child::before { top: 4px; }
+
+  /* Impact list, identical to audit */
+  .impact-list {
+    margin-top: 8px;
+    display: flex; flex-direction: column;
+  }
+  .impact-list li {
+    list-style: none;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
+    display: flex; gap: 24px; align-items: flex-start;
+  }
+  .impact-list li:first-child { padding-top: 8px; }
+  .impact-list .imp-num {
+    font-family: "Figtree", sans-serif;
+    font-size: 11px; letter-spacing: 0.1em;
+    color: var(--accent); font-weight: 500;
+    padding-top: 4px; flex-shrink: 0; min-width: 24px;
+  }
+  .impact-list .imp-body { flex: 1; }
+  .impact-list h4 { font-size: 15.5px; font-weight: 600; color: var(--ink); margin-bottom: 6px; line-height: 1.4; }
+  .impact-list p { font-size: 14.5px; color: var(--muted); line-height: 1.55; }
+
+  /* Figures */
+  figure.real {
+    margin-top: 40px;
+    background: transparent; padding: 0; overflow: hidden;
+    border: 1px solid var(--card-line);
+    box-shadow: var(--shadow);
+    border-radius: 12px;
+  }
+  body[data-theme="graphite"] figure.real { border-color: var(--line); }
+  figure.real img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 1000;
+    display: none; align-items: center; justify-content: center;
+    background: rgba(8, 12, 28, 0.86);
+    padding: 32px;
+    cursor: zoom-out;
+    opacity: 0; transition: opacity 0.2s ease;
+  }
+  .lightbox.open { display: flex; opacity: 1; }
+  .lightbox img {
+    max-width: 96vw; max-height: 92vh;
+    width: auto; height: auto;
+    border-radius: 8px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.5);
+    cursor: default;
+  }
+  .lightbox .lb-close {
+    position: absolute; top: 20px; right: 24px;
+    width: 40px; height: 40px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.08);
+    color: #fff; font-size: 20px; line-height: 1;
+    display: grid; place-items: center; cursor: pointer;
+    transition: background 0.18s;
+  }
+  .lightbox .lb-close:hover { background: rgba(255,255,255,0.18); }
+  .lightbox .lb-hint {
+    position: absolute; bottom: 24px; left: 0; right: 0;
+    text-align: center; color: rgba(255,255,255,0.5);
+    font-family: "Figtree", sans-serif; font-size: 11px; letter-spacing: 0.08em;
+  }
+  @media (prefers-reduced-motion: reduce) { .lightbox { transition: none; } }
+  figure.real figcaption {
+    margin: 0; padding: 14px 20px;
+    background: var(--card-bg-soft);
+    border-top: 1px solid var(--card-line);
+    color: var(--muted);
+    font-family: "Figtree", sans-serif;
+    font-size: 11.5px; letter-spacing: 0.04em;
+  }
+  body[data-theme="graphite"] figure.real figcaption { border-color: var(--line); }
+
+  /* Pull quote */
+  .pullquote {
+    margin: 56px 0;
+    max-width: 32ch;
+    font-family: "Figtree", sans-serif;
+    font-weight: 400; font-style: italic;
+    font-size: clamp(22px, 2.6vw, 30px); line-height: 1.3;
+    color: var(--accent);
+    letter-spacing: -0.005em;
+    padding-left: 32px;
+    border-left: 3px solid var(--accent);
+    text-wrap: balance;
+  }
+
+  /* Insight callout (the audit's pattern) */
+  .insight {
+    margin-top: 56px;
+    display: grid; grid-template-columns: 80px 1fr;
+    gap: 32px; padding-bottom: 56px;
+    border-bottom: 1px solid var(--line);
+  }
+  .insight:last-of-type { border-bottom: 0; padding-bottom: 0; }
+  .insight .ins-num {
+    font-family: "Figtree", sans-serif;
+    font-size: 48px; font-weight: 300; line-height: 1;
+    color: var(--accent);
+  }
+  .insight .ins-body { max-width: none; }
+  .insight h3 {
+    font-family: "Figtree", sans-serif;
+    font-weight: 400; font-size: 26px; line-height: 1.2;
+    color: var(--ink); margin-bottom: 16px; letter-spacing: -0.005em;
+  }
+  .insight h3 em { font-style: normal; color: inherit; }
+  .insight p { font-size: 14.5px; line-height: 1.65; color: var(--ink); }
+  .insight p + p { margin-top: 14px; }
+  .insight .ins-pill {
+    display: inline-block;
+    font-family: "Figtree", sans-serif;
+    font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--accent);
+    padding: 4px 10px; border-radius: 4px;
+    background: var(--accent-soft);
+    margin-bottom: 14px;
+  }
+
+  /* Chrome changes — three small panels */
+  .chrome-grid {
+    margin-top: 24px;
+    display: flex; flex-direction: column;
+    gap: 14px;
+  }
+  .chrome-card {
+    padding: 24px 22px;
+    background: var(--card-bg-soft);
+    border: 1px solid var(--card-line);
+    border-radius: 12px;
+  }
+  body[data-theme="graphite"] .chrome-card { border-color: var(--line); color: var(--ink); }
+  .chrome-card .ck-num {
+    font-family: "Figtree", sans-serif;
+    font-size: 10.5px; letter-spacing: 0.1em;
+    color: var(--accent); font-weight: 500; margin-bottom: 12px;
+  }
+  .chrome-card h4 {
+    font-family: "Figtree", sans-serif;
+    font-size: 14.5px; font-weight: 600; line-height: 1.3;
+    color: var(--card-ink); margin-bottom: 8px;
+    letter-spacing: -0.005em;
+  }
+  body[data-theme="graphite"] .chrome-card h4 { color: var(--ink); }
+  .chrome-card p {
+    font-size: 13.5px; line-height: 1.55;
+    color: var(--card-ink); opacity: 0.75;
+  }
+  body[data-theme="graphite"] .chrome-card p { color: var(--ink); opacity: 0.75; }
+
+  /* Step blocks */
+  .step { margin: 48px 0; padding-top: 28px; border-top: 1px dashed var(--line); }
+  .step:first-of-type { border-top: 0; padding-top: 0; }
+  .step-num {
+    font-family: "Figtree", sans-serif;
+    font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--accent); font-weight: 500; margin-bottom: 8px;
+  }
+  .step h3 {
+    font-family: "Figtree", sans-serif; font-weight: 400;
+    font-size: 26px; line-height: 1.2; letter-spacing: -0.005em;
+    margin-bottom: 14px; color: var(--ink);
+  }
+
+  /* TBD placeholder */
+  .tbd {
+    border: 1px dashed var(--card-line); border-radius: 12px;
+    padding: 22px 26px; color: var(--muted); font-size: 14px;
+    font-family: "Figtree", sans-serif; letter-spacing: 0.02em;
+    max-width: none;
+  }
+  body[data-theme="graphite"] .tbd { border-color: var(--line); }
+
+  /* Next case card */
+  .next-grid { margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .next-card {
+    display: block; padding: 32px;
+    background: var(--card-bg); border-radius: 14px;
+    text-decoration: none; color: var(--card-ink);
+    transition: transform 0.2s;
+    position: relative; overflow: hidden;
+    min-height: 200px;
+  }
+  .next-card:hover { transform: translateY(-3px); }
+  .next-card .nc-eyebrow {
+    font-family: "Figtree", sans-serif;
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--card-ink); opacity: 0.6;
+  }
+  .next-card h3 {
+    font-family: "Figtree", sans-serif; font-weight: 400;
+    font-size: 26px; line-height: 1.2; margin-top: 12px; margin-bottom: 12px;
+    color: var(--card-ink); letter-spacing: -0.005em; max-width: 18ch;
+  }
+  .next-card p {
+    font-size: 14px; line-height: 1.5;
+    color: var(--card-ink); opacity: 0.7; max-width: 32ch;
+  }
+  .next-card .nc-arrow {
+    position: absolute; bottom: 28px; right: 32px;
+    width: 36px; height: 36px; border-radius: 999px;
+    background: color-mix(in srgb, var(--card-ink) 7%, var(--card-bg));
+    border: 1px solid var(--card-line); color: var(--card-ink);
+    display: grid; place-items: center;
+    transition: transform 0.2s, background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .next-card .nc-arrow svg { stroke: currentColor; }
+  .next-card:hover .nc-arrow { background: var(--accent); border-color: var(--accent); color: #fff; transform: translate(2px, -2px); }
+
+  /* Footer */
+  footer#contact { max-width: none; margin: 64px 0 0; padding: 0; background: #0E0E11; color: #C9C9CF; min-height: calc(100vh - 64px); display: flex; align-items: center; }
+  footer#contact .fin { width: 100%; max-width: 1080px; margin: 0 auto; padding: 64px 32px 48px; }
+  footer#contact .ft-top { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); align-items: start; gap: 32px 40px; }
+  footer#contact .ft-brand { font-weight: 800; font-size: 19px; color: #fff; display: flex; align-items: center; gap: 8px; }
+  footer#contact .ft-brand .mk { width: 24px; height: 24px; border-radius: 7px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 800; }
+  footer#contact .ft-tag { font-size: 14px; color: #8C8C95; margin-top: 8px; max-width: 30ch; }
+  footer#contact .ft-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+  footer#contact .ft-cta > span { color: #C9C9CF; font-size: 15px; line-height: 1.5; }
+  footer#contact .ft-links { display: flex; gap: 12px; }
+  footer#contact .ft-links a { width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--accent); display: grid; place-items: center; color: #fff; text-decoration: none; transition: background-color 0.18s; }
+  footer#contact .ft-links a:hover { background: var(--accent); }
+  footer#contact .ft-cta a { color: #fff; font-weight: 600; text-decoration: none; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
+  footer#contact .ft-bottom { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 40px; padding-top: 24px; border-top: 1px solid #232329; font-size: 13px; color: #76767E; }
+  @media (max-width: 760px) { footer#contact .ft-top { grid-template-columns: 1fr; } }
+  footer.legacy {
+    max-width: 1080px; margin: 0 auto;
+    padding: 48px 32px 80px;
+    border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: "Figtree", sans-serif;
+    font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--muted);
+  }
+  footer .f-r { display: flex; gap: 20px; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--ink); }
+
+  /* Responsive */
+  @media (max-width: 760px) {
+    .site-nav, .back-link, footer { padding-left: 20px; padding-right: 20px; }
+    .case-study { padding: 0 20px 80px; }
+    .nav-links { gap: 18px; }
+    .nav-links a { font-size: 12px; }
+    .hero-meta { grid-template-columns: 1fr 1fr; }
+    .meta-cell { padding: 18px 16px; }
+    .meta-cell:nth-child(2) { border-right: 0; }
+    .impact-list li:nth-child(odd) { padding-right: 0; }
+    .impact-list li:nth-child(even) { padding-left: 0; }
+    .chrome-grid { grid-template-columns: 1fr; }
+    .next-grid { grid-template-columns: 1fr; }
+    .insight { grid-template-columns: 1fr; gap: 12px; padding-bottom: 40px; }
+    .insight .ins-num { font-size: 36px; }
+    .jump { flex-wrap: wrap; }
+    footer { flex-direction: column; gap: 16px; align-items: flex-start; }
+  }
+  @media (max-width: 460px) {
+    .site-nav, .back-link, footer, .case-study { padding-left: 16px; padding-right: 16px; }
+    .hero-meta { grid-template-columns: 1fr; }
+    .meta-cell { border-right: 0; }
+    .meta-cell:not(:last-child) { border-bottom: 1px solid var(--line); }
+    .jump a { font-size: 12px; padding: 5px 10px; }
+  }
+
+  /* ─── Display type unified to Geist (was Poppins) ─── */
+  .case-title { font-family: 'Figtree', -apple-system, system-ui, sans-serif !important; font-weight: 700 !important; letter-spacing: -0.03em !important; }
+  .case-study :is(h2,h3,h4,h5,h6,blockquote), .insight .ins-num, figure.placeholder .ph-headline, .pull-quote { font-family: 'Figtree', -apple-system, system-ui, sans-serif !important; }
+  .case-deck a { color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; }
+  .case-deck a:hover { border-bottom-width: 2px; }
+  .case-deck a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+</style>
+<link rel="stylesheet" href="shared.css" />
+<style>/* Keep card text clear of the arrow button */ .next-card { padding-bottom: 80px; }</style>
+<style>
+/* Continue reading cards: one style on every case study, following light or dark mode */
+body[data-theme] { --nc-bg: #FFFFFF; --nc-ink: #1A1A1E; --nc-arrow-bg: #F1F1F3; }
+body[data-theme="graphite"] { --nc-bg: #1E1E26; --nc-ink: #E8E8EE; --nc-arrow-bg: #2A2A33; }
+body[data-theme] .next-card { background: var(--nc-bg); border: 1px solid var(--line); color: var(--nc-ink); }
+body[data-theme] .next-card .nc-eyebrow, body[data-theme] .next-card h3, body[data-theme] .next-card p { color: var(--nc-ink); }
+body[data-theme] .next-card .nc-arrow { position: absolute; bottom: 28px; right: 32px; width: 36px; height: 36px; border-radius: 999px; display: grid; place-items: center; background: var(--nc-arrow-bg); border: 1px solid var(--line); color: var(--nc-ink); transform: none; }
+body[data-theme] .next-card .nc-arrow svg { stroke: currentColor; }
+body[data-theme] .next-card:hover .nc-arrow { background: var(--accent); border-color: var(--accent); color: #fff; transform: translate(2px, -2px); }
+</style>
+<style>
+/* CareTogether page */
+.tl { color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; }
+.tl:hover { border-bottom-width: 2px; }
+.case-study .prose + ul.clean, .case-study .prose + .whys, .case-study .prose + table { margin-top: 20px; }
+.case-study ul.clean + .prose { margin-top: 24px; }
+.case-study .after-fig { margin-top: 32px; }
+body[data-theme="graphite"] .tl:focus-visible, .whys { list-style: none; counter-reset: w; }
+.whys li { counter-increment: w; position: relative; padding: 14px 0 14px 36px; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.55; }
+.whys li:last-child { border-bottom: 1px solid var(--line); }
+.whys li::before { content: counter(w); position: absolute; left: 8px; color: var(--accent); font-weight: 600; }
+table.changes { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.5; }
+.changes th { text-align: left; font-size: 12px; font-weight: 600; color: var(--muted); padding: 0 16px 10px 0; width: 50%; }
+.changes td { padding: 14px 16px 14px 0; border-top: 1px solid var(--line); vertical-align: top; }
+.changes td:last-child { font-weight: 600; padding-right: 0; }
+.changes tr:last-child td { border-bottom: 1px solid var(--line); }
+</style>
+</head>
+<body data-theme="blue" data-screen-label="CareTogether Case Study">
+<script>
+  (function(){
+    try {
+      var t = localStorage.getItem('case-palette');
+      document.body.dataset.theme = (t === 'graphite' || t === 'blue') ? t : 'blue';
+    } catch(e) { document.body.dataset.theme = 'blue'; }
+  })();
+</script>
+
+  <!-- Site nav (identical across all pages) -->
+  <header class="topbar">
+    <div class="inner">
+      <a class="brand" href="index.html"><span class="mk">E</span>Esther Nam</a>
+      <nav>
+        <div class="nav-work">
+          <a href="index.html" class="active">Work<svg class="caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg></a>
+          <div class="work-menu">
+            <a href="caretogether.html">CareTogether<small>Caregiver handoff app · Healthcare UX</small></a>
+            <a href="pearson-ai-grading.html">AI Grading Tools<small>Audit to redesign · Pearson</small></a>
+            <a href="job-match.html">Job Match<small>Career tool · POC → MVP</small></a>
+            <a href="collections.html">Collections<small>Creation flow redesign · Shipped</small></a>
+          </div>
+        </div>
+        <a href="resume.html">Resume</a>
+      </nav>
+      <span class="spacer"></span>
+      <a href="#contact" class="btn-primary">Get in touch</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <a href="index.html" class="back-link">← Back to work</a>
+
+  <main class="case-study">
+
+    <!-- ── Hero ── -->
+    <div class="meta-strip">
+      <span class="tag">CARETOGETHER</span>
+      <span class="sep">/</span>
+      <span>Healthcare UX · Mobile app concept</span>
+      <span class="sep">/</span>
+      <span>2026</span>
+    </div>
+
+    <h1 class="case-title">Helping family caregivers pass on what they know, so they can rest.</h1>
+
+    <p class="case-deck">CareTogether is a mobile app concept that helps family caregivers pass on what they know, so a relative or aide can cover for them while they rest.</p>
+
+    <div class="hero-meta">
+      <div class="meta-cell">
+        <span class="k">Role</span>
+        <span class="v">Sole designer and researcher</span>
+      </div>
+      <div class="meta-cell">
+        <span class="k">Timeline</span>
+        <span class="v">November to December 2026</span>
+      </div>
+      <div class="meta-cell">
+        <span class="k">Project</span>
+        <span class="v">FosterHealth Institute capstone</span>
+      </div>
+      <div class="meta-cell">
+        <span class="k">Stage</span>
+        <span class="v">Concept, piloted with three people</span>
+      </div>
+    </div>
+
+    <div class="jump"><span class="jump-label">See the work</span><a href="https://www.figma.com/proto/BWzHgJ3ZIm5voZ3yD13nkX/CareTogether?page-id=527%3A2289&amp;node-id=527-2290&amp;starting-point-node-id=527%3A2290&amp;scaling=scale-down" target="_blank" rel="noopener">Prototype: primary caregiver’s view</a><a href="https://www.figma.com/proto/BWzHgJ3ZIm5voZ3yD13nkX/CareTogether?page-id=527%3A2289&amp;node-id=529-1849&amp;starting-point-node-id=529%3A1849&amp;scaling=scale-down" target="_blank" rel="noopener">Prototype: backup helper’s view</a><a href="https://www.figma.com/board/lOoCQv9LUWOzjB7xdVTJAl?node-id=0-1" target="_blank" rel="noopener">Design brief</a><a href="https://www.figma.com/design/BWzHgJ3ZIm5voZ3yD13nkX?node-id=487-3892" target="_blank" rel="noopener">Design file</a></div>
+
+      <figure class="real" style="margin-top: 48px;">
+        <img src="images/ct-hero.webp" width="2750" height="1864" alt="Three CareTogether screens: the caregiver reviews the guide and sees two missing details, shares it with a helper named Mary, and Mary sees the guide with warning signs first." />
+        <figcaption>The caregiver reviews the guide, shares it, and the helper sees what matters first.</figcaption>
+      </figure>
+
+    <nav class="jump">
+      <span class="jump-label">Jump to</span>
+      <a href="#problem">Problem</a>
+      <a href="#constraints">Constraints</a>
+      <a href="#research">Research</a>
+      <a href="#process">Design process</a>
+      <a href="#testing">Testing</a>
+      <a href="#solution">Final solution</a>
+      <a href="#impact">Impact</a>
+      <a href="#next">Continue reading</a>
+    </nav>
+
+    <!-- ── Problem overview ── -->
+    <section id="problem">
+      <div class="section-head">
+        <span class="section-eyebrow"><span class="num">01</span>Problem overview</span>
+      </div>
+      <div class="prose"><p>Family caregivers can’t rest because no one else knows how to do what they do.</p><p>The number of family caregivers in the US has grown about 45% in a decade, to 63 million (<a class="tl" href="https://www.aarp.org/caregiving/basics/caregiving-in-us-survey-2025.html" target="_blank" rel="noopener">AARP</a>). Many pay for it in several ways:</p></div>
+      <ul class="clean">
+        <li><strong>Sleep:</strong> people caring for someone with dementia sleep about 2.4 to 3.5 fewer hours a week than people their age who aren’t caregivers (<a class="tl" href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6714015/" target="_blank" rel="noopener">Gao et al., 2019</a>).</li>
+        <li><strong>Health:</strong> 1 in 5 say their own health is fair or poor (<a class="tl" href="https://www.aarp.org/press/releases/2025-07-24-new-report-reveals-crisis-point-for-americas-63-million-family-caregivers.html" target="_blank" rel="noopener">AARP</a>).</li>
+        <li><strong>Money:</strong> nearly half report a major financial impact, such as debt or stopped savings. Out-of-pocket costs average about $7,200 a year (<a class="tl" href="https://www.aarp.org/press/releases/2025-07-24-new-report-reveals-crisis-point-for-americas-63-million-family-caregivers.html" target="_blank" rel="noopener">AARP</a>).</li>
+      </ul>
+      <div class="prose"><p>Sleep loss was also the one problem that came up clearly in both of my interviews. One caregiver wakes at 4am at best. The other made more than 100 ER trips with his father, often overnight.</p><p>My goal was to give primary caregivers some relief so they can rest. They can only rest if someone else can cover for a few hours or days, and explaining the care is so much work that they often do it themselves. I focused on making that explanation easier.</p></div>
+
+    </section>
+
+    <!-- ── Context and constraints ── -->
+    <section id="constraints">
+      <div class="section-head">
+        <span class="section-eyebrow"><span class="num">02</span>Context and constraints</span>
+      </div>
+      <div class="prose"><p>Three people depend on a handoff: the primary caregiver, the helper who covers for them, and the patient, who may not be able to speak for themselves.</p></div>
+      <ul class="clean">
+        <li><strong>Safety:</strong> care can’t get worse during a handoff. A wrong dose or a missed warning sign can cause harm.</li>
+        <li><strong>Privacy:</strong> the guide holds someone else’s health information. HIPAA generally doesn’t cover an app that families choose and fill in themselves (<a class="tl" href="https://hhs.gov/sites/default/files/ocr-health-app-developer-scenarios-2-2016.pdf" target="_blank" rel="noopener">HHS</a>), but federal breach rules and some state privacy laws can still apply. I designed for strong privacy either way.</li>
+        <li><strong>Exhausted users:</strong> caregivers are tired, often interrupted, and vary in how comfortable they are with technology.</li>
+        <li><strong>Scope:</strong> the app assumes a helper already exists, either a paid aide or a capable relative. Finding and paying for help is a real barrier, but design can’t solve it here.</li>
+        <li><strong>Evidence:</strong> I interviewed two caregivers in very different situations. I sent surveys to a residential program intake specialist and to a parent, but neither came back, so the project has no clinician or aide input.</li>
+      </ul>
+
+    </section>
+
+    <!-- ── Research and discovery ── -->
+    <section id="research">
+      <div class="section-head">
+        <span class="section-eyebrow"><span class="num">03</span>Research and discovery</span>
+      </div>
+      <div class="prose"><p>I interviewed two caregivers, mapped their experiences, and compared what they said with published research.</p></div>
+      <ul class="clean">
+        <li><strong>P1</strong> cares for her father, who has dementia. She has a paid live-in aide.</li>
+        <li><strong>P2</strong> cared for his father through stage 4 pancreatic cancer about 10 years ago. He never had a helper.</li>
+      </ul>
+      <div class="step">
+        <h3>From sleep loss to handoffs</h3>
+      <div class="prose"><p>I used the 5 Whys, a method of asking “why?” repeatedly to get from a problem to its cause. In short:</p></div>
+      <ol class="whys">
+        <li>Caregivers lose sleep because patients often need help at night.</li>
+        <li>Those needs fall on one person, because only that person knows the care.</li>
+        <li>The knowledge stays in their head, because passing it on takes more effort than continuing alone.</li>
+      </ol>
+      </div>
+      <div class="step">
+        <h3>Key insights</h3>
+      <ul class="clean">
+        <li><strong>Handing off feels harder than carrying on.</strong> P2 said, “I would have to teach everyone everything that I know.” P1’s two-week handoff to her aide took extensive setup.</li>
+        <li><strong>Help is accepted, but not fully trusted.</strong> P1 worries less now that she has an aide, but still hopes he treats her father well. P2 said he would accept help only with a “proper transfer of information” and regular updates.</li>
+        <li><strong>Help arrives late.</strong> P2 learned about a pain clinic only after complaining about the ER trips. Once his father’s pain was controlled, the trips mostly stopped.</li>
+      </ul>
+      <div class="prose"><p>That led to my design challenge: how might we help family caregivers who carry the care alone pass what they know to someone they trust, so they can rest without worrying?</p></div>
+      </div>
+      <div class="step">
+        <h3>Design brief</h3>
+      <div class="prose"><p>I summed up the research in a <a class="tl" href="https://www.figma.com/board/lOoCQv9LUWOzjB7xdVTJAl?node-id=0-1" target="_blank" rel="noopener">one-page design brief</a>, covering the users, their needs, the constraints, and how I would measure success. Three principles from it guided the design:</p></div>
+      <ul class="clean">
+        <li><strong>Capture as care happens.</strong> The guide can build up in small pieces during everyday care, so there’s less to do when it’s time to prepare a handoff. Setting it up all at once is still an option.</li>
+        <li><strong>Make readiness visible.</strong> The caregiver can see what the helper knows, and the helper knows what to do if something goes wrong.</li>
+        <li><strong>Essentials first.</strong> A handoff starts with what matters most for the patient’s safety. The app tags some categories as Important, and the caregiver can adjust those designations, as needed.</li>
+      </ul>
+      </div>
+
+    </section>
+
+    <!-- ── Design process ── -->
+    <section id="process">
+      <div class="section-head">
+        <span class="section-eyebrow"><span class="num">04</span>Design process</span>
+      </div>
+      <div class="prose"><p>Three groups of decisions shaped the design.</p><p>Before those, I mapped the main tasks as <a class="tl" href="https://www.figma.com/board/lOoCQv9LUWOzjB7xdVTJAl?node-id=73-127" target="_blank" rel="noopener">user flows</a> and the app’s structure as a <a class="tl" href="https://www.figma.com/board/lOoCQv9LUWOzjB7xdVTJAl?node-id=43-368" target="_blank" rel="noopener">site map</a> that marks where private information is collected, stored, or shared. Both show the first prototype, before the pilots changed it.</p></div>
+      <div class="step">
+        <div class="step-num">Framing</div>
+        <h3>Focus on handoffs</h3>
+      <div class="prose"><p>Rest was the goal, but design can’t create rest directly. Earlier relief from the health system would help, but it depends on policy and insurance. Handoffs were a cause I could work on.</p><p><strong>Tradeoff:</strong> the app helps only caregivers who have someone to hand off to.</p></div>
+      </div>
+      <div class="step">
+        <div class="step-num">Building the guide</div>
+        <h3>Caregivers decide what’s in it</h3>
+      <div class="prose"><p>My first version had six fixed categories and decided which were essential. In the pilots, one participant wouldn’t use several of them, and another wanted Appointments near the top. Now the app suggests categories and marks some as Important, and the caregiver can edit both.</p><p><strong>Tradeoff:</strong> a caregiver can unmark something that matters for safety. The app explains the risk once, then respects the choice.</p><p>I made three other decisions about the guide:</p></div>
+      <ul class="clean">
+        <li><strong>Caregivers can build it in parts, with no shortened version.</strong> Claude, which I used for ideation assistance, suggested a quick guide with only three essentials. I rejected it, because P2 would accept help only with a “proper transfer of information.” Incomplete information would be unacceptable as it could compromise the patient’s safety. Instead, the app saves progress so caregivers can finish the whole guide over time.</li>
+        <li><strong>Missing details are allowed, but named.</strong> Blocking an incomplete guide could stop an urgent handoff. Instead, the app says exactly what the helper won’t have.</li>
+        <li><strong>Information can come from the patient portal.</strong> P2’s father’s instructions changed every few days, so typing wouldn’t keep up. My first version asked the caregiver to approve every imported item. P2 wanted the guide to update on its own, so now caregivers only step in when the portal and the guide don’t match.</li>
+      </ul>
+      </div>
+      <div class="step">
+        <div class="step-num">Sharing</div>
+        <h3>The caregiver controls each helper’s access</h3>
+      <div class="prose"><p>Access can end with the shift or stay on until the caregiver ends it. P2 said he would want a regular helper to keep access, but a rotating driver to lose it after each shift.</p><p><strong>Tradeoff:</strong> this adds a choice each time a helper is added.</p></div>
+      <figure class="real">
+        <img src="images/ct-sharing.webp" width="2880" height="1960" alt="Wireframe: Mary’s access ends at 8:00 PM, with a checkbox for each category. Final: a short summary where the caregiver can change what Mary sees and when her access ends." />
+        <figcaption>Wireframe / final. Access changed from one shift to whatever the caregiver chooses.</figcaption>
+      </figure>
+      <div class="prose after-fig"><p>I made three other decisions about sharing:</p></div>
+      <ul class="clean">
+        <li><strong>Helpers join with a code,</strong> so no one needs an account for a single shift.</li>
+        <li><strong>The caregiver confirms permission</strong> from the patient, or legal authority, before sharing. The information belongs to the patient, who may not be able to agree to sharing it. P1’s father, for example, has dementia.</li>
+        <li><strong>Everyone shares notes and a dose record,</strong> so a helper can see who gave the last dose and when. A pilot participant who had been a helper said this information wasn’t passed along, which created confusion at times.</li>
+      </ul>
+      </div>
+
+    </section>
+
+    <!-- ── Prototyping and testing ── -->
+    <section id="testing">
+      <div class="section-head">
+        <span class="section-eyebrow"><span class="num">05</span>Prototyping and testing</span>
+      </div>
+      <div class="prose"><p>I ran three pilot sessions with a clickable prototype. Each person added a medication, then reviewed and shared a guide. One was P2, and another had helped care for a friend’s grandparents.</p><p>I grouped what I saw and heard into themes, then ranked the fixes, in a <a class="tl" href="https://www.figma.com/board/lOoCQv9LUWOzjB7xdVTJAl?node-id=117-406" target="_blank" rel="noopener">pilot synthesis</a>. It lists the other two participants as P3 and P4.</p></div>
+      <div class="step">
+        <h3>The turning point: help is ongoing</h3>
+      <div class="prose"><p>I had designed for one shift: prepare a guide, share it, and end access. Two of the three participants described something different. P2 wanted to set up a helper once, then have both people see the same current information. The participant who had been a helper described several people taking turns, with no record of who gave the last dose. They had to ask the patient.</p><p>That changed the design from a one-time handoff to shared, ongoing information.</p></div>
+      </div>
+      <div class="step">
+        <h3>What changed</h3>
+      <table class="changes">
+        <thead><tr><th scope="col">What happened in the pilots</th><th scope="col">What I changed</th></tr></thead>
+        <tbody>
+          <tr><td>Fixed categories didn’t fit everyone</td><td>Caregivers choose the categories, their order, and what’s tagged as Important</td></tr>
+          <tr><td>Access ending after each shift didn’t suit regular helpers</td><td>Access is set for each helper</td></tr>
+          <tr><td>Helpers didn’t know who gave the last dose</td><td>Each dose is recorded with a name and time, and everyone can leave notes</td></tr>
+          <tr><td>Typing couldn’t keep up with changing medications</td><td>Information can be imported from the patient portal</td></tr>
+          <tr><td>After a participant fixed an unreadable dose, the error message stayed</td><td>The message now confirms that all fields are filled in</td></tr>
+        </tbody>
+      </table>
+      <figure class="real">
+        <img src="images/ct-categories.webp" width="2880" height="1960" alt="Before: a guide with fixed categories. After: an edit screen where the caregiver reorders categories, removes them, and marks what is important." />
+        <figcaption>Before / after. Caregivers now choose, reorder, and mark their own categories.</figcaption>
+      </figure>
+      <figure class="real">
+        <img src="images/ct-portal.webp" width="2880" height="1960" alt="Before: medications could be added only by photo or typing. After: information is imported from the patient portal, and the caregiver chooses what to do when an item doesn’t match the guide." />
+        <figcaption>Before / after. Portal import adds information automatically and asks only about mismatches.</figcaption>
+      </figure>
+      </div>
+
+    </section>
+
+    <!-- ── Final solution ── -->
+    <section id="solution">
+      <div class="section-head">
+        <span class="section-eyebrow"><span class="num">06</span>Final solution</span>
+      </div>
+      <div class="prose"><p>In the prototype, Alex cares for his father and Mary covers for him during a shift. The names are fictional.</p></div>
+      <div class="jump" style="margin-top: 28px;"><span class="jump-label">Try it</span><a href="https://www.figma.com/proto/BWzHgJ3ZIm5voZ3yD13nkX/CareTogether?page-id=527%3A2289&amp;node-id=527-2290&amp;starting-point-node-id=527%3A2290&amp;scaling=scale-down" target="_blank" rel="noopener">Caregiver starts a guide</a><a href="https://www.figma.com/proto/BWzHgJ3ZIm5voZ3yD13nkX/CareTogether?page-id=527%3A2289&amp;node-id=527-2797&amp;starting-point-node-id=527%3A2797&amp;scaling=scale-down" target="_blank" rel="noopener">Caregiver reviews and shares it</a><a href="https://www.figma.com/proto/BWzHgJ3ZIm5voZ3yD13nkX/CareTogether?page-id=527%3A2289&amp;node-id=529-1849&amp;starting-point-node-id=529%3A1849&amp;scaling=scale-down" target="_blank" rel="noopener">Helper uses it</a></div>
+      <div class="step">
+        <h3>Alex prepares the guide</h3>
+      <div class="prose"><p>Alex picks categories and adds medications by typing, taking a photo of the pharmacy label, or connecting a portal. The review screen shows what’s missing before he shares.</p></div>
+      </div>
+      <div class="step">
+        <h3>Alex shares it with Mary</h3>
+      <div class="prose"><p>Alex chooses when Mary’s access ends, confirms he has permission, and sends the invite. He can change or end her access at any time.</p></div>
+      <figure class="real">
+        <img src="images/ct-review-share.webp" width="2880" height="1960" alt="The review screen lists two missing details. The share screen shows what Mary can see and do, and until when." />
+        <figcaption>The review screen names what’s missing, and the share screen shows exactly what Mary gets.</figcaption>
+      </figure>
+      </div>
+      <div class="step">
+        <h3>Mary uses it</h3>
+      <div class="prose"><p>Mary enters a code and sees warning signs first. She can check medications, record a dose, leave a note, and see which details haven’t been added yet.</p></div>
+      <figure class="real">
+        <img src="images/ct-helper.webp" width="2880" height="1960" alt="Mary’s home screen shows warning signs first and one missing detail. Her medication screen shows a recorded dose with an undo button." />
+        <figcaption>Mary’s home screen, and a dose she has just recorded.</figcaption>
+      </figure>
+      </div>
+      <div class="step">
+        <h3>Details that support safety and access</h3>
+      <ul class="clean">
+        <li><strong>Unreadable label text is flagged, never guessed.</strong> The caregiver fills it in.</li>
+        <li><strong>Doses, times, and phone numbers use a separate typeface</strong> that keeps similar characters, such as 0 and O, easy to tell apart.</li>
+        <li><strong>Missing details are yellow, not red,</strong> because sharing is still allowed. Red is kept for errors and emergencies.</li>
+        <li><strong>Info icons explain medical terms</strong> in plain language for people who need them.</li>
+        <li><strong>Notifications never show health details.</strong></li>
+      </ul>
+      </div>
+
+    </section>
+
+    <!-- ── Impact and reflection ── -->
+    <section id="impact">
+      <div class="section-head">
+        <span class="section-eyebrow"><span class="num">07</span>Impact and reflection</span>
+      </div>
+      <div class="prose"><p>The pilots changed the design, but I haven’t measured whether the app helps caregivers rest.</p></div>
+      <div class="step">
+        <h3>What I would measure</h3>
+      <ul class="clean">
+        <li>Nights of unbroken sleep per week, before and after</li>
+        <li>Time to prepare a handoff</li>
+        <li>Times a helper contacts the caregiver for missing information</li>
+        <li>How confident the caregiver feels leaving, from 1 to 5</li>
+      </ul>
+      <div class="prose"><p>I also wrote a <a class="tl" href="https://docs.google.com/document/d/14CMTD_t8IEuuVeCqVREWRK55kH_liN2FZl5pvk7X6ZA/edit?usp=sharing" target="_blank" rel="noopener">one-page business case</a> for home care agencies, which uses some of these measures.</p></div>
+      </div>
+      <div class="step">
+        <h3>Next steps</h3>
+      <ul class="clean">
+        <li><strong>Test the newest features.</strong> Testing is coming up for portal import, shared notes, the dose record, and flexible categories.</li>
+        <li><strong>Retest the review screen</strong>, because all three participants needed some guidance.</li>
+        <li><strong>Talk to a home care aide and an agency manager</strong> about what a new helper needs.</li>
+        <li><strong>Explore where it fits.</strong> CareTogether is designed as its own app, but apps like Caring Village and CareCompanion already cover parts of caregiving. The guided handoff could also work as a feature inside one of them, so caregivers wouldn’t need another app.</li>
+      </ul>
+      </div>
+      <div class="step">
+        <h3>What I learned</h3>
+      <ul class="clean">
+        <li><strong>Ask how people share care before choosing what to design.</strong> I designed for one-time handoffs, then learned in the pilots that help is often ongoing. If I had asked about this in the interviews, I would have designed for ongoing help from the start.</li>
+        <li><strong>Test with helpers, not only caregivers.</strong> The app has two users, but the pilots tested only the caregiver’s screens. I haven’t tested Mary’s screens or talked to a paid aide, so I don’t know if the guide gives a helper what they need.</li>
+      </ul>
+      </div>
+      <div class="step">
+        <h3>How I used AI</h3>
+      <div class="prose"><p>I used AI mainly to speed up screen production, keep records, and organize research notes. It also suggested some ideas, which I reviewed against my research before deciding what to keep.</p></div>
+      </div>
+
+    </section>
+
+    <!-- ── Continue reading ── -->
+    <section id="next">
+      <div class="section-head">
+        <span class="section-eyebrow"><span class="num">08</span>Continue reading</span>
+      </div>
+      <div class="next-grid">
+        <a class="next-card" href="pearson-ai-grading.html">
+          <span class="nc-eyebrow">Pearson · Mar–Apr 2026</span>
+          <h3>AI Grading Tools</h3>
+          <p>Auditing two AI assessment tools, then redesigning assignment creation around instructor trust.</p>
+          <div class="nc-arrow"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13L13 3M13 3H5M13 3V11" stroke-linecap="round"/></svg></div>
+        </a>
+        <a class="next-card" href="job-match.html">
+          <span class="nc-eyebrow">Pearson+ · 2022–23</span>
+          <h3>Job Match</h3>
+          <p>Opening a closed career-exploration tool to a public audience at MVP.</p>
+          <div class="nc-arrow"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13L13 3M13 3H5M13 3V11" stroke-linecap="round"/></svg></div>
+        </a>
+        <a class="next-card" href="collections.html">
+          <span class="nc-eyebrow">Pearson · 2020–21</span>
+          <h3>Collections</h3>
+          <p>Making custom books easier to build, and easier to take digital.</p>
+          <div class="nc-arrow"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13L13 3M13 3H5M13 3V11" stroke-linecap="round"/></svg></div>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="contact">
+    <div class="fin">
+      <div class="ft-top">
+        <div>
+          <div class="ft-brand"><span class="mk">E</span>Esther Nam</div>
+          <p class="ft-tag">Designer working on research-led AI products.</p>
+        </div>
+        <div class="ft-cta">
+          <span>Thanks for checking out my portfolio!<br />I’d love to hear from you: <span class="email-out"></span></span>
+          <div class="ft-links">
+            <a href="https://www.linkedin.com/in/esther-nam/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="-1.25 0 24 24" fill="currentColor" width="16" height="16"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V23h-4V8zm7 0h3.8v2.05h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V23h-4v-6.6c0-1.58-.03-3.6-2.2-3.6-2.2 0-2.53 1.72-2.53 3.5V23h-4V8z"/></svg></a>
+            <a href="#" class="email-link" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="ft-bottom">
+        <span>© 2026 Esther Nam</span>
+        <span>UX Portfolio</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox overlay -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged image">
+    <button class="lb-close" type="button" aria-label="Close">&times;</button>
+    <img alt="" />
+    <div class="lb-hint">Click anywhere or press Esc to close</div>
+  </div>
+
+  <script>
+    (function () {
+      const body = document.body;
+      const btn = document.getElementById('theme-toggle');
+      function set(theme) {
+        body.dataset.theme = theme;
+        try { localStorage.setItem('case-palette', theme); } catch (e) {}
+      }
+      btn.addEventListener('click', () => {
+        set(body.dataset.theme === 'graphite' ? 'blue' : 'graphite');
+      });
+      document.getElementById('top-link')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      const lb = document.getElementById('lightbox');
+      const lbImg = lb.querySelector('img');
+      function open(src, alt) {
+        lbImg.src = src; lbImg.alt = alt || '';
+        lb.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+      function close() {
+        lb.classList.remove('open');
+        document.body.style.overflow = '';
+        lbImg.removeAttribute('src');
+      }
+      document.querySelectorAll('figure.real img').forEach(function (img) {
+        img.addEventListener('click', function () { open(img.currentSrc || img.src, img.alt); });
+      });
+      lb.addEventListener('click', function (e) {
+        if (e.target === lbImg) return; // clicks on the image itself don't close
+        close();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && lb.classList.contains('open')) close();
+      });
+    })();
+  </script>
+<style id="mobile-opt">
+@keyframes contact-jiggle { 0%,100%{transform:translateX(0)} 18%{transform:translateX(-5px)} 38%{transform:translateX(5px)} 58%{transform:translateX(-3px)} 78%{transform:translateX(3px)} }
+.ft-cta.jiggle > span { animation: contact-jiggle .5s ease; display:inline-block; }
+.ft-cta.jiggle .ft-links a { animation: contact-jiggle .55s ease; }
+.ft-cta.jiggle .ft-links a:nth-child(2){ animation-delay:.06s; }
+@media (prefers-reduced-motion: reduce){ .ft-cta.jiggle > span, .ft-cta.jiggle .ft-links a { animation:none; } }
+.nav-work.open .work-menu { opacity:1 !important; visibility:visible !important; transform:translateX(-50%) translateY(0) !important; }
+.nav-work.open .caret { transform: rotate(180deg); }
+@media (hover: none) and (max-width: 600px){
+  .work-menu { left:0 !important; right:auto !important; transform:translateX(0) translateY(-4px) !important; min-width:210px !important; }
+  .nav-work.open .work-menu { transform:translateX(0) translateY(0) !important; }
+}
+</style>
+<script>
+(function(){
+  document.querySelectorAll('.nav-work > a').forEach(function(a){
+    a.addEventListener('click', function(e){
+      if (window.matchMedia('(hover: none)').matches){ e.preventDefault(); a.parentElement.classList.toggle('open'); }
+    });
+  });
+  document.addEventListener('click', function(e){
+    if(!e.target.closest('.nav-work')){ document.querySelectorAll('.nav-work.open').forEach(function(n){n.classList.remove('open');}); }
+  });
+  var foot = document.getElementById('contact');
+  document.querySelectorAll('a.btn-primary[href="#contact"]').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      if(!foot) return;
+      var r = foot.getBoundingClientRect();
+      if(r.top < window.innerHeight*0.5 && r.bottom > 0){
+        e.preventDefault();
+        var cta = foot.querySelector('.ft-cta');
+        if(cta){ cta.classList.remove('jiggle'); void cta.offsetWidth; cta.classList.add('jiggle'); }
+      }
+    });
+  });
+})();
+</script>
+<style id="mobile-nav">
+.nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:8px;color:var(--ink);}
+.nav-toggle svg{width:24px;height:24px;display:block;}
+.mobile-menu{display:none;}
+@media (max-width:700px){
+  .topbar nav{display:none!important;}
+  .topbar .btn-primary{display:none!important;}
+  .nav-toggle{display:grid;place-items:center;}
+  .mobile-menu{display:block;position:fixed;top:64px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 20px 44px -22px rgba(0,0,0,.4);padding:10px;z-index:90;max-height:calc(100vh - 64px);overflow-y:auto;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .2s,transform .2s,visibility .2s;}
+  .mobile-menu.open{opacity:1;visibility:visible;transform:translateY(0);}
+  .mobile-menu a{display:block;padding:13px 14px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:16px;font-weight:600;}
+  .mobile-menu a small{display:block;font-size:12.5px;font-weight:400;color:var(--muted);margin-top:2px;}
+  .mobile-menu a:active{background:var(--field);}
+  .mobile-menu .mm-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:14px 14px 4px;}
+  .mobile-menu .mm-cta{margin-top:8px;background:var(--accent);color:#fff;text-align:center;}
+  .mobile-menu .mm-sep{height:1px;background:var(--line);margin:8px 6px;}
+}
+</style>
+<script>
+(function(){
+  var bar=document.querySelector('.topbar .inner');
+  if(!bar||bar.querySelector('.nav-toggle'))return;
+  var btn=document.createElement('button');
+  btn.className='nav-toggle';btn.setAttribute('aria-label','Open menu');btn.setAttribute('aria-expanded','false');
+  btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';
+  bar.appendChild(btn);
+  var menu=document.createElement('div');menu.className='mobile-menu';
+  var html='<div class="mm-label">Work</div>';
+  document.querySelectorAll('.work-menu a').forEach(function(a){html+='<a href="'+a.getAttribute('href')+'">'+a.innerHTML+'</a>';});
+  html+='<div class="mm-sep"></div><a href="resume.html">Resume</a><a class="mm-cta" href="#contact">Get in touch</a>';
+  menu.innerHTML=html;document.body.appendChild(menu);
+  function close(){menu.classList.remove('open');btn.setAttribute('aria-expanded','false');btn.querySelector('svg').innerHTML='<path d="M3 6h18M3 12h18M3 18h18"/>';}
+  function open(){menu.classList.add('open');btn.setAttribute('aria-expanded','true');btn.querySelector('svg').innerHTML='<path d="M5 5l14 14M19 5L5 19"/>';}
+  btn.addEventListener('click',function(e){e.stopPropagation();menu.classList.contains('open')?close():open();});
+  menu.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+  document.addEventListener('click',function(e){if(menu.classList.contains('open')&&!e.target.closest('.mobile-menu')&&!e.target.closest('.nav-toggle'))close();});
+})();
+</script>
+<script>(function(){var e="enam0491"+String.fromCharCode(64)+"gmail.com";document.querySelectorAll(".email-out").forEach(function(s){s.textContent=e;});document.querySelectorAll(".email-link").forEach(function(a){a.setAttribute("href","mailto:"+e);});})();</script>
+</body>
+</html>
+
