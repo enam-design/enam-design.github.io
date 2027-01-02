@@ -154,9 +154,9 @@
   .sec::after { content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 2.5px; border-radius: 2px; background: var(--accent); }
 
   /* Experience */
-  .r-exp { display: flex; flex-direction: column; gap: 7px; }
-  .job { display: grid; grid-template-columns: 138px 1fr; gap: 18px; padding-top: 7px; border-top: 1px solid var(--line-soft); }
-  .job:first-of-type { border-top: 0; padding-top: 4px; }
+  .r-exp { display: flex; flex-direction: column; gap: 11px; }
+  .job { display: grid; grid-template-columns: 138px 1fr; gap: 18px; padding-top: 7px; }
+  .job:first-of-type { padding-top: 4px; }
   .job .when .d { font-size: 10.5px; font-weight: 600; color: var(--ink); }
   .job .when .co { margin-top: 3px; font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
   .job .when .loc { margin-top: 1px; font-size: 10.5px; color: var(--muted); }
@@ -250,7 +250,8 @@
     .job { padding-top: 5px; }
     .job .body ul { gap: 2px; }
     .job .body li { line-height: 1.4; }
-    .r-foot { margin-top: 4px !important; }
+    .r-foot { margin-top: 2px !important; }
+    .r-exp { gap: 8px; }
   }
 </style>
 <link rel="stylesheet" href="shared.css" />
